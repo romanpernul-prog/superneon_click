@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090b16">
+<title>NEON CORE — Clicker</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Inter:wght@400;500;600;700;800&display=swap');
+:root{--bg:#090b16;--panel:#111629;--panel2:#151c33;--cyan:#5cf4ff;--violet:#a78bfa;--pink:#ff62c8;--text:#edf5ff;--muted:#8793ad;--line:#26304c}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -20%,#26356a 0%,transparent 55%),var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.22;background-image:linear-gradient(#29385b55 1px,transparent 1px),linear-gradient(90deg,#29385b55 1px,transparent 1px);background-size:42px 42px;mask-image:linear-gradient(to bottom,black,transparent 85%)}
+.wrap{width:min(1100px,94%);margin:auto;padding:28px 0 42px;position:relative}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:26px}
+.logo{font:900 19px Orbitron,sans-serif;letter-spacing:2px}.logo span{color:var(--cyan);text-shadow:0 0 18px #5cf4ff88}
+.pill{border:1px solid var(--line);background:#10172a;padding:9px 13px;border-radius:30px;color:var(--muted);font-size:12px}
+h1{font:900 clamp(28px,5vw,46px) Orbitron,sans-serif;text-align:center;margin:14px 0 6px;letter-spacing:2px}
+.subtitle{text-align:center;color:var(--muted);margin:0 0 24px;font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:18px}
+.stat,.card{background:linear-gradient(145deg,#151d35dd,#0f1426ee);border:1px solid var(--line);border-radius:18px;box-shadow:0 12px 35px #0003}
+.stat{padding:16px;text-align:center}.stat small{display:block;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:1.5px}.stat strong{display:block;font:700 clamp(18px,3vw,26px) Orbitron,sans-serif;margin-top:8px;color:var(--cyan)}
+.main{display:grid;grid-template-columns:1.15fr .85fr;gap:16px}
+.click-zone{min-height:440px;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;overflow:hidden;padding:28px}
+.core-label{font:700 11px Orbitron;color:var(--muted);letter-spacing:3px;margin-bottom:22px}
+.core{width:min(245px,60vw);aspect-ratio:1;border:0;border-radius:50%;cursor:pointer;position:relative;background:radial-gradient(circle at 38% 32%,#eaffff 0 2%,#8dfaff 4%,#29b9dc 15%,#4c54b8 42%,#201c58 65%,#0b1027 72%);box-shadow:0 0 25px #54efff88,0 0 75px #4e70ff55,inset -15px -18px 35px #080b24,inset 8px 8px 22px #ffffff77;transition:transform .08s,filter .2s;animation:float 3s ease-in-out infinite}
+.core:before,.core:after{content:"";position:absolute;border:2px solid #78f7ff99;border-radius:50%;inset:-15px;transform:rotateX(68deg);box-shadow:0 0 20px #5cf4ff55}
+.core:after{inset:-27px;transform:rotateX(68deg) rotate(65deg);border-color:#b28cff88}
+.core:hover{filter:brightness(1.13)}.core:active{transform:scale(.94)}
+@keyframes float{50%{translate:0 -8px}}
+.core-glow{position:absolute;width:270px;height:270px;border-radius:50%;background:#4deaff1c;filter:blur(40px);pointer-events:none}
+.click-hint{margin-top:30px;color:var(--muted);font-size:12px}.click-hint b{color:var(--cyan)}
+.float-text{position:absolute;pointer-events:none;font:900 22px Orbitron;color:white;text-shadow:0 0 14px var(--cyan);animation:rise .8s ease-out forwards;z-index:5}
+@keyframes rise{to{transform:translateY(-85px) scale(1.25);opacity:0}}
+.shop{padding:20px}.section-title{font:700 14px Orbitron;letter-spacing:1px;margin:0 0 15px;display:flex;justify-content:space-between}.section-title span{color:var(--cyan);font-size:11px}
+.upgrade{width:100%;display:flex;align-items:center;gap:12px;text-align:left;background:#0d1426;border:1px solid var(--line);color:var(--text);padding:13px;border-radius:13px;margin:9px 0;cursor:pointer;transition:.18s}
+.upgrade:hover:not(:disabled){border-color:var(--cyan);transform:translateY(-2px);background:#15213a}.upgrade:disabled{opacity:.42;cursor:not-allowed}
+.icon{width:42px;height:42px;display:grid;place-items:center;border-radius:12px;background:#1a2c46;font-size:21px;flex-shrink:0}
+.info{flex:1;min-width:0}.info b{display:block;font-size:13px}.info small{display:block;color:var(--muted);font-size:11px;margin-top:4px}.price{font:700 12px Orbitron;color:var(--cyan);white-space:nowrap}
+.bottom{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+.card{padding:18px}.achievement{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid #26304c88;font-size:12px}.achievement:last-child{border:0}.achievement span{color:var(--muted)}.achievement b{color:var(--cyan)}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+button.secondary{border:1px solid var(--line);background:#111a30;color:var(--muted);padding:9px 12px;border-radius:10px;cursor:pointer;font-size:11px}
+button.secondary:hover{border-color:var(--pink);color:white}
+footer{text-align:center;color:#59647e;font-size:10px;margin-top:22px;letter-spacing:1px}
+@media(max-width:720px){.main{grid-template-columns:1fr}.click-zone{min-height:370px}.bottom{grid-template-columns:1fr}.stats{gap:7px}.stat{padding:13px 6px}.stat small{font-size:9px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><div class="logo">✦ NEON <span>CORE</span></div><div class="pill">● SYSTEM ONLINE</div></header>
+<h1>ENERGY CLICKER</h1><p class="subtitle">ЗАРЯЖАЙ ЯДРО. ПОКОРЯЙ ЦИФРЫ.</p>
+<section class="stats">
+ <div class="stat"><small>Энергия</small><strong id="energy">0</strong></div>
+ <div class="stat"><small>За клик</small><strong id="perClick">1</strong></div>
+ <div class="stat"><small>В секунду</small><strong id="perSec">0</strong></div>
+</section>
+<section class="main">
+ <div class="card click-zone" id="clickZone">
+  <div class="core-glow"></div><div class="core-label">✧ REACTOR CORE ✧</div>
+  <button class="core" id="core" aria-label="Нажми на ядро"></button>
+  <div class="click-hint">НАЖМИ НА ЯДРО, ЧТОБЫ ДОБЫТЬ <b>ЭНЕРГИЮ</b></div>
+ </div>
+ <div class="card shop">
+  <h2 class="section-title">МАГАЗИН <span>UPGRADES</span></h2>
+  <div id="upgrades"></div>
+ </div>
+</section>
+<section class="bottom">
+ <div class="card"><h2 class="section-title">ДОСТИЖЕНИЯ <span>MISSIONS</span></h2><div id="achievements"></div></div>
+ <div class="card"><h2 class="section-title">СИСТЕМА <span>CONTROL</span></h2>
+  <div style="color:var(--muted);font-size:12px;line-height:1.7">Прогресс сохраняется автоматически в браузере. Даже если закрыть вкладку, ядро не забудет свои миллионы.</div>
+  <div class="actions"><button class="secondary" id="save">СОХРАНИТЬ</button><button class="secondary" id="reset">СБРОСИТЬ ПРОГРЕСС</button></div>
+ </div>
+</section>
+<footer>NEON CORE // POWERED BY YOUR CLICKS</footer>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const items=[
+ {name:"Квантовый усилитель",desc:"+1 энергии за клик",icon:"⚡",base:15,click:1,sec:0},
+ {name:"Автодобытчик",desc:"+1 энергии в секунду",icon:"🤖",base:60,click:0,sec:1},
+ {name:"Плазменный контур",desc:"+5 энергии за клик",icon:"🔮",base:250,click:5,sec:0},
+ {name:"Мини-реактор",desc:"+8 энергии в секунду",icon:"☢️",base:650,click:0,sec:8},
+ {name:"Сингулярность",desc:"+25 энергии за клик",icon:"🌀",base:2400,click:25,sec:0},
+ {name:"Фабрика частиц",desc:"+40 энергии в секунду",icon:"🏭",base:7000,click:0,sec:40}
+];
+const goals=[{n:1,t:"Первый импульс",d:"Заработай 1 энергии"},{n:100,t:"Разогрев",d:"Заработай 100 энергии"},{n:1000,t:"Стабильное ядро",d:"Заработай 1 000 энергии"},{n:10000,t:"Энергетический магнат",d:"Заработай 10 000 энергии"},{n:100000,t:"Повелитель реактора",d:"Заработай 100 000 энергии"}];
+let state={energy:0,total:0,click:1,sec:0,owned:Array(items.length).fill(0)};
+function fmt(n){if(n<1000)return Math.floor(n).toLocaleString("ru-RU");let units=["K","M","B","T"];let i=-1;do{n/=1000;i++}while(n>=1000&&i<units.length-1);return n.toFixed(2)+units[i]}
+function cost(i){return Math.floor(items[i].base*Math.pow(1.17,state.owned[i]))}
+function render(){
+ $("energy").textContent=fmt(state.energy);$("perClick").textContent=fmt(state.click);$("perSec").textContent=fmt(state.sec);
+ $("upgrades").innerHTML=items.map((it,i)=>`<button class="upgrade" data-i="${i}" ${state.energy<cost(i)?"disabled":""}><div class="icon">${it.icon}</div><div class="info"><b>${it.name} <span style="color:var(--muted)">×${state.owned[i]}</span></b><small>${it.desc}</small></div><div class="price">${fmt(cost(i))} ⚡</div></button>`).join("");
+ document.querySelectorAll(".upgrade").forEach(b=>b.addEventListener("click",()=>buy(+b.dataset.i)));
+ $("achievements").innerHTML=goals.map(g=>`<div class="achievement"><div><b>${g.t}</b><br><span>${g.d}</span></div><strong>${state.total>=g.n?"✓":"🔒"}</strong></div>`).join("");
+}
+function save(){localStorage.setItem("neonCoreSave",JSON.stringify(state))}
+function load(){try{const s=JSON.parse(localStorage.getItem("neonCoreSave"));if(s&&Array.isArray(s.owned)&&s.owned.length===items.length)state={...state,...s}}catch(e){}}
+function clickCore(e){
+ state.energy+=state.click;state.total+=state.click;
+ const r=$("clickZone").getBoundingClientRect(),x=e.clientX||r.left+r.width/2,y=e.clientY||r.top+r.height/2;
+ const t=document.createElement("div");t.className="float-text";t.textContent="+"+fmt(state.click);t.style.left=(x-r.left)+"px";t.style.top=(y-r.top)+"px";$("clickZone").append(t);setTimeout(()=>t.remove(),850);
+ render();save();
+}
+function buy(i){let c=cost(i);if(state.energy<c)return;state.energy-=c;state.owned[i]++;state.click+=items[i].click;state.sec+=items[i].sec;render();save()}
+$("core").addEventListener("click",clickCore);
+$("save").onclick=()=>{save();$("save").textContent="СОХРАНЕНО ✓";setTimeout(()=>$("save").textContent="СОХРАНИТЬ",1200)};
+$("reset").onclick=()=>{if(confirm("Точно стереть весь прогресс? Это действие нельзя отменить.")){localStorage.removeItem("neonCoreSave");state={energy:0,total:0,click:1,sec:0,owned:Array(items.length).fill(0)};render()}};
+load();render();
+setInterval(()=>{if(state.sec>0){state.energy+=state.sec/10;state.total+=state.sec/10;render()}},100);
+setInterval(save,5000);
+</script>
+</body>
+</html>
